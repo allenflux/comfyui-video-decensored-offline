@@ -1,0 +1,39 @@
+ultralytics==8.4.4
+numpy
+opencv-python==4.12.0.88
+av>=16.1.0
+mmengine==0.10.7
+tqdm
+wcwidth
+
+[:sys_platform == "darwin"]
+pyobjc-framework-cocoa
+
+[cpu]
+torch==2.9.1
+torchvision==0.24.1
+
+[gui]
+pycairo
+PyGObject
+
+[intel]
+
+[intel:sys_platform == "linux" or sys_platform == "win32"]
+torch==2.9.1
+torchvision==0.24.1
+
+[intel:sys_platform == "win32" or sys_platform == "linux"]
+pytorch-triton-xpu
+
+[nvidia]
+
+[nvidia-legacy]
+
+[nvidia-legacy:sys_platform == "linux" or sys_platform == "win32"]
+torch==2.8.0
+torchvision==0.23.0
+
+[nvidia:sys_platform == "linux" or sys_platform == "win32"]
+torch==2.8.0
+torchvision==0.23.0
