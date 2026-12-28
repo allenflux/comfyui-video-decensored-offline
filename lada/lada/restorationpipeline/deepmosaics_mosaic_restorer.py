@@ -1,7 +1,8 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 import torch
 
-from lada.models.deepmosaics.inference import restore_video_frames
-from lada.utils import ImageTensor
+from ..models.deepmosaics.inference import restore_video_frames
+from ..utils import ImageTensor
 
 class DeepmosaicsMosaicRestorer:
     def __init__(self, model, device):

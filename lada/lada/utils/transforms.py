@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -11,11 +12,11 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from lada.utils import video_utils, Image, image_utils, mosaic_utils, mask_utils, Mask
-from lada.utils.degradations import circular_lowpass_kernel, random_mixed_kernels, random_add_gaussian_noise_pt, \
+from ..utils import video_utils, Image, image_utils, mosaic_utils, mask_utils, Mask
+from ..utils.degradations import circular_lowpass_kernel, random_mixed_kernels, random_add_gaussian_noise_pt, \
     random_add_poisson_noise_pt
-from lada.utils.image_utils import filter2D, UnsharpMaskingSharpener
-from lada.utils.jpeg_utils import DiffJPEG
+from ..utils.image_utils import filter2D, UnsharpMaskingSharpener
+from ..utils.jpeg_utils import DiffJPEG
 
 
 class Blur(torch.nn.Module):

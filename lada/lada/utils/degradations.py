@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: BasicSR Authors
 # SPDX-License-Identifier: Apache2.0 AND AGPL-3.0
 # Code vendored from: https://github.com/XPixelGroup/BasicSR/blob/master/basicsr/data/degradations.py
@@ -11,7 +12,7 @@ from scipy import special
 from scipy.stats import multivariate_normal
 from torchvision.transforms.functional import rgb_to_grayscale
 
-from lada.utils import random_utils
+from ..utils import random_utils
 
 
 # -------------------------------------------------------------------- #

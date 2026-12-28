@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: OpenMMLab. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 AND AGPL-3.0
 # Code vendored from: https://github.com/open-mmlab/mmagic
@@ -9,10 +10,10 @@ import torchvision
 from mmengine import MMLogger
 from mmengine.model import BaseModule
 from mmengine.model.weight_init import constant_init, kaiming_init
-from mmengine.runner import load_checkpoint
+from ...._state import load_checkpoint
 from torch import Tensor
 
-from lada.models.basicvsrpp.deformconv import ModulatedDeformConv2d
+from ....models.basicvsrpp.deformconv import ModulatedDeformConv2d
 from .flow_warp import flow_warp
 from .model_utils import default_init_weights
 from .model_utils import make_layer

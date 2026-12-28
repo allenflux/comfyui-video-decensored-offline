@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -5,15 +6,14 @@ import logging
 
 import numpy as np
 import torch
-from mmengine.config import Config
-from mmengine.runner import load_checkpoint
+from ..._state import load_checkpoint
 
-from lada.utils import Image
-from lada.utils import image_utils
-from lada.models.basicvsrpp import register_all_modules
-from lada.models.basicvsrpp.basicvsrpp_gan import BasicVSRPlusPlusGan
-from lada.models.basicvsrpp.mmagic.basicvsr import BasicVSR
-from lada.models.basicvsrpp.mmagic.registry import MODELS
+from ...utils import Image
+from ...utils import image_utils
+from ...models.basicvsrpp import register_all_modules
+from ...models.basicvsrpp.basicvsrpp_gan import BasicVSRPlusPlusGan
+from ...models.basicvsrpp.mmagic.basicvsr import BasicVSR
+from ...models.basicvsrpp.mmagic.registry import MODELS
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +41,7 @@ def load_model(config: str | dict | None, checkpoint_path, device, fp16=False) -
     if config is None:
         config = get_default_gan_inference_config()
     elif type(config) == str:
-        config = Config.fromfile(config).model
+        raise ValueError("Lada 离线节点不执行外部 Python 模型配置。")
     elif type(config) == dict:
         pass
     else:

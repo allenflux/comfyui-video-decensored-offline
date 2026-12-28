@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 import csv
@@ -23,7 +24,7 @@ import cv2
 import torch
 import numpy as np
 
-from lada.utils import Image, Mask, VideoMetadata, os_utils
+from ..utils import Image, Mask, VideoMetadata, os_utils
 
 logger = logging.getLogger(__name__)
 

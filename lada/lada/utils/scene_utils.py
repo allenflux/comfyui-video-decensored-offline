@@ -1,9 +1,10 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
 import math
 
-from lada.utils import Box, Mask, Image, ImageTensor, MaskTensor
+from ..utils import Box, Mask, Image, ImageTensor, MaskTensor
 
 def crop_to_box_v3(box: Box, img: Image | ImageTensor, mask_img: Mask | MaskTensor, target_size: tuple[int, int], max_box_expansion_factor=1.0, border_size=0):
     """

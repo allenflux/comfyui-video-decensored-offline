@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -5,8 +6,8 @@ import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
-from lada.utils import Box, Mask, box_utils
-from lada.utils import image_utils
+from ..utils import Box, Mask, box_utils
+from ..utils import image_utils
 
 def get_box(mask: Mask) -> Box:
     points = cv2.findNonZero(mask)

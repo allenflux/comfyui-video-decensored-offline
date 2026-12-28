@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: OpenMMLab. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 AND AGPL-3.0
 # Code vendored from: https://github.com/open-mmlab/mmagic
@@ -8,7 +9,7 @@ import torch
 import torch.nn as nn
 import torchvision.models.vgg as vgg
 from mmengine import MMLogger
-from mmengine.runner import load_checkpoint
+from ...._state import load_checkpoint
 from torch.nn import functional as F
 
 from .registry import MODELS

@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -9,8 +10,8 @@ import glob
 import numpy as np
 import torch
 import torch.utils.data as data
-import lada.utils.video_utils as video_utils
-from lada.utils import image_utils
+from ...utils import video_utils
+from ...utils import image_utils
 
 
 class MosaicVideoDataset(data.Dataset):

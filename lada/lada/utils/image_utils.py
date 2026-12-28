@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -12,7 +13,7 @@ from torchvision.utils import make_grid
 from torchvision.transforms.v2 import Resize, InterpolationMode
 from typing import Sequence
 
-from lada.utils import Image, Pad, ImageTensor
+from ..utils import Image, Pad, ImageTensor
 
 # pad image with reflect mode even if pad size is greater than image size
 def _torch_pad_reflect(image: torch.Tensor, paddings: Sequence[int]) -> torch.Tensor:

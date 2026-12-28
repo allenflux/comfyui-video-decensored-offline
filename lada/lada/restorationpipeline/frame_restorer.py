@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -24,14 +25,14 @@ import cv2
 import torch
 import numpy as np
 
-from lada import LOG_LEVEL
-from lada.utils.threading_utils import EOF_MARKER, STOP_MARKER, StopMarker, EofMarker, PipelineQueue, PipelineThread, \
+from .. import LOG_LEVEL
+from ..utils.threading_utils import EOF_MARKER, STOP_MARKER, StopMarker, EofMarker, PipelineQueue, PipelineThread, \
     ErrorMarker
-from lada.utils import image_utils, video_utils, threading_utils, mask_utils, ImageTensor, Image
-from lada.utils import visualization_utils
-from lada.restorationpipeline.mosaic_detector import MosaicDetector
-from lada.restorationpipeline.mosaic_detector import Clip
-from lada.models.yolo.yolo11_segmentation_model import Yolo11SegmentationModel
+from ..utils import image_utils, video_utils, threading_utils, mask_utils, ImageTensor, Image
+from ..utils import visualization_utils
+from ..restorationpipeline.mosaic_detector import MosaicDetector
+from ..restorationpipeline.mosaic_detector import Clip
+from ..models.yolo.yolo11_segmentation_model import Yolo11SegmentationModel
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=LOG_LEVEL)
@@ -176,11 +177,11 @@ class FrameRestorer:
 
     def _restore_clip_frames(self, images: list[ImageTensor]):
         if self.mosaic_restoration_model_name.startswith("deepmosaics"):
-            from lada.restorationpipeline.deepmosaics_mosaic_restorer import DeepmosaicsMosaicRestorer
+            from ..restorationpipeline.deepmosaics_mosaic_restorer import DeepmosaicsMosaicRestorer
             assert isinstance(self.mosaic_restoration_model, DeepmosaicsMosaicRestorer)
             restored_clip_images = self.mosaic_restoration_model.restore(images)
         elif self.mosaic_restoration_model_name.startswith("basicvsrpp"):
-            from lada.restorationpipeline.basicvsrpp_mosaic_restorer import BasicvsrppMosaicRestorer
+            from ..restorationpipeline.basicvsrpp_mosaic_restorer import BasicvsrppMosaicRestorer
             assert isinstance(self.mosaic_restoration_model, BasicvsrppMosaicRestorer)
             restored_clip_images = self.mosaic_restoration_model.restore(images)
         else:

@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -9,7 +10,7 @@ import os
 import subprocess
 import shutil
 from typing import Optional
-from lada.utils import video_utils, os_utils
+from ..utils import video_utils, os_utils
 
 logger = logging.getLogger(__name__)
 

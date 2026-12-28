@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 import os.path
@@ -13,7 +14,7 @@ from ultralytics.engine.results import Masks as UltralyticsMasks
 from ultralytics.engine.results import Results as UltralyticsResults
 from ultralytics.utils import JSONDict
 
-from lada.utils import Box, Mask
+from ..utils import Box, Mask
 
 def set_default_settings():
     settings.update(dict(

@@ -1,9 +1,10 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
 import random
 
-from lada.utils import Box, Image
+from ..utils import Box, Image
 
 def box_overlap(box1: Box, box2: Box):
     y1min, x1min, y1max, x1max = box1

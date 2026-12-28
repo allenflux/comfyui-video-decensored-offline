@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 import os
 import sys
 from dataclasses import dataclass
@@ -8,73 +9,10 @@ if "LADA_MODEL_WEIGHTS_DIR" in os.environ:
 else:
   MODEL_WEIGHTS_DIR = "model_weights"
 
-os.environ["ALBUMENTATIONS_OFFLINE"] = "1"
-os.environ["ALBUMENTATIONS_NO_TELEMETRY"] = "1"
-os.environ["YOLO_VERBOSE"] = "false"
-
-def _get_version(version: str):
-    if not version.endswith("dev"):
-        return version
-
-    try:
-        import pathlib
-        import subprocess
-        from lada.utils import os_utils
-        here = pathlib.Path(__file__).parent.resolve()
-
-        commit_id_short = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=str(here), stderr=subprocess.DEVNULL, startupinfo=os_utils.get_subprocess_startup_info()).decode("ascii").strip()
-        return f"{version}+{commit_id_short}"
-    except Exception:
-        return version
-
-VERSION = _get_version('0.11.1-dev')
-
+from gettext import gettext as _
+VERSION = "0.11.1-dev"
 LOG_LEVEL = os.environ.get("LOG_LEVEL", "WARNING")
-
-IS_FLATPAK = "FLATPAK_ID" in os.environ and "XDG_RUNTIME_DIR" in os.environ
-if IS_FLATPAK and "TMPDIR" not in os.environ:
-    # The path $XDG_RUNTIME_DIR/app/$FLATPAK_ID should be accessible from inside the sandbox as well as from the host
-    # We need this so that the media player launched on the host is able to access the file if .mp4 Fast start is enabled and the Export Preview button is clicked.
-    os.environ["TMPDIR"] = os.path.join(os.environ["XDG_RUNTIME_DIR"], "app", os.environ["FLATPAK_ID"])
-
-def _get_language_from_os() -> str:
-    if sys.platform == "darwin":
-        # source: https://github.com/gaphor/gaphor/blob/ba7f9092d57c5d23b727136f13923cc355204d96/gaphor/i18n.py#L30
-        from Cocoa import NSUserDefaults
-
-        defaults = NSUserDefaults.standardUserDefaults()
-        langs = defaults.objectForKey_("AppleLanguages")
-        if language := langs.objectAtIndex_(0):
-            assert isinstance(language, str)
-            return language.replace("-", "_")
-    elif sys.platform == "win32":
-        # source: https://stackoverflow.com/questions/3425294/how-to-detect-the-os-default-language-in-python/25691701#25691701
-        import ctypes
-        import locale
-        windll = ctypes.windll.kernel32
-        if language := locale.windows_locale.get(windll.GetUserDefaultUILanguage()):
-            return language
-    return ""
-
-def _init_translations():
-    import gettext
-    DOMAIN = 'lada'
-    if "LOCALE_DIR" in os.environ:
-        LOCALE_DIR = os.environ["LOCALE_DIR"]
-    else:
-        LOCALE_DIR = os.path.join(os.path.dirname(__file__), "locale")
-    is_language_set = False
-    for var_name in ["LANGUAGE", "LANG"]:
-        if var_name in os.environ:
-            is_language_set = True
-            break
-    if not is_language_set:
-        os.environ["LANGUAGE"] = _get_language_from_os()
-    gettext.bindtextdomain(DOMAIN, LOCALE_DIR)
-    gettext.textdomain(DOMAIN)
-    gettext.install(DOMAIN, LOCALE_DIR)
-
-_init_translations()
+IS_FLATPAK = False
 
 @dataclass(frozen=True)
 class ModelFile:

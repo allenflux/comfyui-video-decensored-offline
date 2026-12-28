@@ -1,9 +1,10 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
-from lada.models.basicvsrpp.mmagic.registry import MODELS
-from lada.models.basicvsrpp.mmagic.basicvsr_plusplus_net import BasicVSRPlusPlusNet
-from lada.models.basicvsrpp.mmagic.real_basicvsr import RealBasicVSR
+from ...models.basicvsrpp.mmagic.registry import MODELS
+from ...models.basicvsrpp.mmagic.basicvsr_plusplus_net import BasicVSRPlusPlusNet
+from ...models.basicvsrpp.mmagic.real_basicvsr import RealBasicVSR
 
 @MODELS.register_module()
 class BasicVSRPlusPlusGanNet(BasicVSRPlusPlusNet):

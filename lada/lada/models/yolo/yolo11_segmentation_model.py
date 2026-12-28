@@ -1,9 +1,10 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
 import numpy as np
 import torch
-from ultralytics import YOLO
+from ..._state import detector
 from ultralytics.cfg import get_cfg
 from ultralytics.data.augment import LetterBox
 from ultralytics.engine.results import Results
@@ -12,25 +13,25 @@ from ultralytics.utils import DEFAULT_CFG
 from ultralytics.utils import nms, ops
 from ultralytics.utils.checks import check_imgsz
 
-from lada.utils import ImageTensor
-from lada.utils.torch_letterbox import PyTorchLetterBox
-from lada.utils.ultralytics_utils import UltralyticsResults
+from ...utils import ImageTensor
+from ...utils.torch_letterbox import PyTorchLetterBox
+from ...utils.ultralytics_utils import UltralyticsResults
 
 class Yolo11SegmentationModel:
     def __init__(self, model_path: str, device, imgsz=640, fp16=False, **kwargs):
-        yolo_model = YOLO(model_path)
+        yolo_model = detector(model_path)
         assert yolo_model.task == 'segment'
         self.stride = 32
         self.imgsz = check_imgsz(imgsz, stride=self.stride, min_dim=2)
         self.letterbox: PyTorchLetterBox|LetterBox = LetterBox(self.imgsz, auto=True, stride=self.stride)
 
         custom = {"conf": 0.25, "batch": 1, "save": False, "mode": "predict", "device": device, "half": fp16}
-        args = {**yolo_model.overrides, **custom, **kwargs}  # highest priority args on the right
+        args = {**custom, **kwargs}  # highest priority args on the right
         self.args = get_cfg(DEFAULT_CFG, args)
 
         self.device: torch.device = torch.device(device)
         self.model = AutoBackend(
-            model=yolo_model.model,
+            yolo_model,
             device=self.device,
             dnn=self.args.dnn,
             data=self.args.data,

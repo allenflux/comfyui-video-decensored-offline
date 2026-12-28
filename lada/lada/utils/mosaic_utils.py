@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-FileCopyrightText: DeepMosaics Authors
 # SPDX-License-Identifier: GPL-3.0 AND AGPL-3.0
@@ -8,8 +9,8 @@ import random
 import cv2
 import numpy as np
 
-from lada.utils import image_utils, random_utils
-from lada.utils import visualization_utils
+from ..utils import image_utils, random_utils
+from ..utils import visualization_utils
 
 
 def get_mask_area_by_contour(mask):

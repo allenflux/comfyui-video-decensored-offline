@@ -1,10 +1,11 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
 import cv2
 import torch
-from lada.utils import image_utils
-from lada.restorationpipeline.mosaic_detector import Clip
+from ..utils import image_utils
+from ..restorationpipeline.mosaic_detector import Clip
 
 def overlay_mask(frame, mask):
     overlay = cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)

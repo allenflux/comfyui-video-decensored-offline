@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -7,7 +8,7 @@ from dataclasses import dataclass, asdict
 import json
 from pathlib import Path
 from typing import Optional
-from lada.utils import Pad, mosaic_utils
+from ..utils import Pad, mosaic_utils
 
 @dataclass
 class MosaicMetadataV1:

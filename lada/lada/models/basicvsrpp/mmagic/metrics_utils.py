@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: OpenMMLab. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 AND AGPL-3.0
 # Code vendored from: https://github.com/open-mmlab/mmagic
@@ -6,7 +7,7 @@ import numpy as np
 import torch
 
 from .img_utils import reorder_image
-from lada.models.basicvsrpp.mmagic.colorspace import rgb2ycbcr, bgr2ycbcr
+from ....models.basicvsrpp.mmagic.colorspace import rgb2ycbcr, bgr2ycbcr
 
 
 def _assert_ndim(input, name, ndim, shape_hint):

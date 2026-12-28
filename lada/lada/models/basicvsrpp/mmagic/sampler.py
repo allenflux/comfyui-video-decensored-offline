@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: OpenMMLab. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 AND AGPL-3.0
 # Code vendored from: https://github.com/open-mmlab/mmagic
@@ -30,7 +31,7 @@ def get_sampler(sample_kwargs: dict, runner: Optional[Runner]):
     _check_keys(sample_kwargs, 'type')
     sampler_kwargs_ = deepcopy(sample_kwargs)
     sampler_type = sampler_kwargs_.pop('type')
-    sampler = eval(f'{sampler_type}Sampler')(sampler_kwargs_, runner)
+    sampler = {"Arguments": ArgumentsSampler, "Noise": NoiseSampler, "Data": DataSampler, "ValData": ValDataSampler}[sampler_type](sampler_kwargs_,runner)
     return sampler
 
 

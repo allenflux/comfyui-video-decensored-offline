@@ -1,7 +1,8 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 import torch
 
-from lada.models.basicvsrpp.basicvsrpp_gan import BasicVSRPlusPlusGan
-from lada.utils import ImageTensor
+from ..models.basicvsrpp.basicvsrpp_gan import BasicVSRPlusPlusGan
+from ..utils import ImageTensor
 
 class BasicvsrppMosaicRestorer:
     def __init__(self, model: BasicVSRPlusPlusGan, device: torch.device, fp16: bool):

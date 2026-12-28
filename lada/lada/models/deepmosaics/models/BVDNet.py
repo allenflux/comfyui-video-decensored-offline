@@ -1,11 +1,12 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: DeepMosaics Authors
 # SPDX-License-Identifier: GPL-3.0 AND AGPL-3.0
 # Code vendored from: https://github.com/HypoX64/DeepMosaics/
 
 import numpy as np
 import torch.nn as nn
-from lada.models.deepmosaics.models.model_util import *
-from lada.models.deepmosaics.models import model_util
+from ....models.deepmosaics.models.model_util import *
+from ....models.deepmosaics.models import model_util
 
 class UpBlock(nn.Module):
     def __init__(self, in_channel, out_channel, kernel_size=3, padding=1):

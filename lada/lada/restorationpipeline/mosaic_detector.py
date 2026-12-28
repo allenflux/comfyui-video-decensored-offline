@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -8,16 +9,16 @@ from typing import List, Tuple, Callable
 import cv2
 import torch
 
-from lada import LOG_LEVEL
-from lada.models.yolo.yolo11_segmentation_model import Yolo11SegmentationModel
-from lada.utils import Box
-from lada.utils import VideoMetadata, threading_utils, ImageTensor, MaskTensor, Pad
-from lada.utils import image_utils
-from lada.utils import video_utils
-from lada.utils.box_utils import box_overlap
-from lada.utils.scene_utils import crop_to_box_v3
-from lada.utils.threading_utils import EOF_MARKER, STOP_MARKER, PipelineQueue, StopMarker, PipelineThread, ErrorMarker
-from lada.utils.ultralytics_utils import convert_yolo_box, convert_yolo_mask_tensor, UltralyticsResults
+from .. import LOG_LEVEL
+from ..models.yolo.yolo11_segmentation_model import Yolo11SegmentationModel
+from ..utils import Box
+from ..utils import VideoMetadata, threading_utils, ImageTensor, MaskTensor, Pad
+from ..utils import image_utils
+from ..utils import video_utils
+from ..utils.box_utils import box_overlap
+from ..utils.scene_utils import crop_to_box_v3
+from ..utils.threading_utils import EOF_MARKER, STOP_MARKER, PipelineQueue, StopMarker, PipelineThread, ErrorMarker
+from ..utils.ultralytics_utils import convert_yolo_box, convert_yolo_mask_tensor, UltralyticsResults
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=LOG_LEVEL)

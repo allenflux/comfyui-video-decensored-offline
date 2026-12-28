@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: Lada Authors
 # SPDX-License-Identifier: AGPL-3.0
 
@@ -9,7 +10,7 @@ import concurrent.futures as concurrent_futures
 from threading import Thread
 from typing import Callable
 
-from lada import LOG_LEVEL
+from .. import LOG_LEVEL
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=LOG_LEVEL)

@@ -1,3 +1,4 @@
+# Modified for offline ComfyUI packaging: scoped imports and restricted loading.
 # SPDX-FileCopyrightText: DeepMosaics Authors
 # SPDX-License-Identifier: GPL-3.0 AND AGPL-3.0
 # Code vendored from: https://github.com/HypoX64/DeepMosaics/
@@ -5,7 +6,7 @@
 import numpy as np
 import torch
 
-from lada.models.deepmosaics.util import data
+from ...models.deepmosaics.util import data
 
 def restore_video_frames(gpu_id,netG, frames: list[np.ndarray[np.uint8]]) -> list[np.ndarray[np.uint8]]:
     """
