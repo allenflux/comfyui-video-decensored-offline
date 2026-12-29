@@ -1,3 +1,9 @@
+# comfyui-video-decensored-offline 1.0.5
+
+视频下载支持任意公网域名的 HTTPS 直链，端口 443。保留输入目录、文件名、覆盖策略、大小和超时限制。
+
+## 历史记录
+
 # comfyui-video-decensored-offline 1.0.3
 
 基于 1.0.2 版本的离线包，源包 SHA-256 为 `fd4a1bab8c41e9cf259a60bfb112be052f0b912f4937a9c831031fc90de1755d`。保留节点 ID、工作流参数、依赖与许可证。使用 Linux x86_64、CPython 3.12 和 ComfyUI 0.48.1，安装选项 `--mode local --no-deps --exit-on-fail`。
@@ -38,7 +44,7 @@
 
 ## 本次离线审查
 
-保留 Lada 0.11.1-dev 推理源文件、逐文件 SPDX 声明和 lada/LICENSES 下的原始许可；去除 GUI 预览截图、训练数据工具、无关模型和独立安装脚本。未在主进程修改 torch.load、第三方 NMS 默认参数、sys.path 或 gettext 全局设置。模型只读取本地 ComfyUI/models/lada/detection 和 restoration 下的纯张量文件。支持 .safetensors、受限 weights_only=True 的 .pt 和 .pth 参数字典；拒绝完整 Python 对象、未受信的配置和隐式模型下载。YOLO11 分割架构来自部署的 Ultralytics 包，遇到无法推断的模型规模时请在文件名标明 yolo11m-seg 或 yolo11l-seg。原始包含 Python 模型对象的检测权重无法直接使用。复原功能需要已有 OpenCV、Ultralytics、MMEngine 等推理后端，详见 lada/pyproject.toml。视频输入限定为 ComfyUI input、output、temp 和 LADA_MEDIA_DIRS 声明的目录，输出限定在 output 内。视频下载默认关闭，必须配置 LADA_DOWNLOAD_HOSTS（例如 media.example.com），仅限公网 HTTPS 视频直链，不跟随跳转，下载上限 2 GiB。
+保留 Lada 0.11.1-dev 推理源文件、逐文件 SPDX 声明和 lada/LICENSES 下的原始许可；去除 GUI 预览截图、训练数据工具、无关模型和独立安装脚本。未在主进程修改 torch.load、第三方 NMS 默认参数、sys.path 或 gettext 全局设置。模型只读取本地 ComfyUI/models/lada/detection 和 restoration 下的纯张量文件。支持 .safetensors、受限 weights_only=True 的 .pt 和 .pth 参数字典；拒绝完整 Python 对象、未受信的配置和隐式模型下载。YOLO11 分割架构来自部署的 Ultralytics 包，遇到无法推断的模型规模时请在文件名标明 yolo11m-seg 或 yolo11l-seg。原始包含 Python 模型对象的检测权重无法直接使用。复原功能需要已有 OpenCV、Ultralytics、MMEngine 等推理后端，详见 lada/pyproject.toml。视频输入限定为 ComfyUI input、output、temp 和 LADA_MEDIA_DIRS 声明的目录，输出限定在 output 内。视频下载支持任意公网域名的 HTTPS 视频直链（端口 443），不跟随跳转，下载上限 2 GiB。
 
 ## Security Hardening (1.0.4, 2026-12-26)
 

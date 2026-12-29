@@ -35,8 +35,8 @@ def download(url, filename, overwrite):
     import tempfile
     import requests
     from urllib.parse import urlsplit
-    from ._media_guard import validate_media_url
-    validate_media_url(url,"LADA_DOWNLOAD_HOSTS")
+    from ._media_guard import PublicHTTPSAdapter, validate_media_url
+    validate_media_url(url)
     name = filename.strip() or Path(urlsplit(url).path).name
     if name!=Path(name).name or Path(name).suffix.lower() not in {".mp4",".mov",".mkv",".webm",".avi",".gif"}:
         raise ValueError("filename 必须是无路径的本地视频文件名，例如 sample.mp4。")
@@ -52,6 +52,7 @@ def download(url, filename, overwrite):
     try:
         with requests.Session() as session:
             session.trust_env=False
+            session.mount("https://", PublicHTTPSAdapter())
             import time as _time
             _deadline = _time.monotonic() + float(os.getenv("LADA_DOWNLOAD_TIMEOUT_SECONDS", "600"))
             with session.get(url,timeout=(10,60),stream=True,allow_redirects=False) as response:

@@ -2,7 +2,7 @@
 license = { file = "LICENSE" }
 name = "comfyui-video-decensored-offline"
 description = "Offline-ready, memory-guarded ComfyUI custom node pack (comfyui-video-decensored) with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.0.4"
+version = "1.0.5"
 dependencies = []
 
 [project.urls]
